@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>更夫 Gengfu | Product Story</title>
+    <style>
+      :root {
+        --bg: #f6f4ef;
+        --surface: #ffffff;
+        --surface-soft: #fbfaf6;
+        --ink: #20201d;
+        --muted: #68665f;
+        --line: #ded9cb;
+        --green: #2f7d6d;
+        --green-soft: #dceee9;
+        --blue: #315f9f;
+        --blue-soft: #dfe8f7;
+        --amber: #9c6b21;
+        --amber-soft: #f3e8d4;
+        --rose: #9b4a54;
+        --rose-soft: #f1dfe2;
+        --shadow: 0 18px 48px rgba(43, 38, 28, 0.12);
+        --radius: 8px;
+        color-scheme: light;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background:
+          linear-gradient(90deg, rgba(32, 32, 29, 0.03) 1px, transparent 1px),
+          linear-gradient(180deg, rgba(32, 32, 29, 0.03) 1px, transparent 1px),
+          var(--bg);
+        background-size: 28px 28px;
+        color: var(--ink);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 280px minmax(0, 1fr);
+        min-height: 100vh;
+      }
+
+      .rail {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        border-right: 1px solid var(--line);
+        background: rgba(246, 244, 239, 0.92);
+        backdrop-filter: blur(12px);
+        padding: 28px 22px;
+        overflow-y: auto;
+      }
+
+      .brand {
+        display: grid;
+        gap: 10px;
+        margin-bottom: 28px;
+      }
+
+      .mark {
+        width: 46px;
+        height: 46px;
+        border-radius: 8px;
+        background:
+          linear-gradient(135deg, var(--green) 0 45%, var(--amber) 45% 68%, var(--blue) 68% 100%);
+        box-shadow: var(--shadow);
+      }
+
+      .brand h1 {
+        margin: 0;
+        font-size: 22px;
+        line-height: 1.08;
+      }
+
+      .brand p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.55;
+      }
+
+      .nav-title {
+        margin: 0 0 12px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .node-nav {
+        display: grid;
+        gap: 8px;
+        margin-bottom: 24px;
+      }
+
+      .node-nav a {
+        display: grid;
+        grid-template-columns: 28px 1fr;
+        align-items: center;
+        gap: 10px;
+        min-height: 38px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        padding: 7px 8px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .node-nav a:hover,
+      .node-nav a.active {
+        border-color: var(--line);
+        background: var(--surface);
+        color: var(--ink);
+      }
+
+      .num {
+        display: inline-grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 999px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        color: var(--green);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .meta-box {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface-soft);
+        padding: 14px;
+      }
+
+      .meta-box p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.6;
+      }
+
+      main {
+        min-width: 0;
+      }
+
+      .hero {
+        display: grid;
+        gap: 22px;
+        min-height: 92vh;
+        align-content: center;
+        padding: 54px clamp(22px, 5vw, 72px) 42px;
+      }
+
+      .kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        width: fit-content;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        padding: 7px 11px;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--green);
+      }
+
+      .hero h2 {
+        max-width: 900px;
+        margin: 0;
+        font-size: clamp(42px, 7vw, 84px);
+        line-height: 0.98;
+      }
+
+      .hero .lead {
+        max-width: 760px;
+        margin: 0;
+        color: var(--muted);
+        font-size: clamp(18px, 2.3vw, 24px);
+        line-height: 1.55;
+      }
+
+      .hero-visual {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        max-width: 960px;
+      }
+
+      .flow-chip {
+        position: relative;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+        padding: 14px;
+        min-height: 118px;
+        box-shadow: 0 10px 26px rgba(43, 38, 28, 0.07);
+      }
+
+      .flow-chip:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        right: -10px;
+        top: 50%;
+        width: 18px;
+        height: 2px;
+        background: var(--line);
+      }
+
+      .flow-chip span {
+        display: inline-block;
+        margin-bottom: 28px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .flow-chip strong {
+        display: block;
+        font-size: 18px;
+        line-height: 1.25;
+      }
+
+      .content {
+        padding: 0 clamp(22px, 5vw, 72px) 72px;
+      }
+
+      .section {
+        scroll-margin-top: 24px;
+        display: grid;
+        grid-template-columns: minmax(160px, 220px) minmax(0, 860px);
+        gap: clamp(20px, 4vw, 44px);
+        padding: 48px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .section-label {
+        position: sticky;
+        top: 28px;
+        height: fit-content;
+      }
+
+      .section-label .num {
+        margin-bottom: 16px;
+      }
+
+      .section-label h3 {
+        margin: 0 0 10px;
+        font-size: 22px;
+        line-height: 1.15;
+      }
+
+      .section-label p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.55;
+      }
+
+      .thread {
+        display: grid;
+        gap: 18px;
+      }
+
+      .message {
+        display: grid;
+        gap: 8px;
+        max-width: 720px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+        padding: 16px 18px;
+        box-shadow: 0 10px 28px rgba(43, 38, 28, 0.06);
+      }
+
+      .message.user {
+        margin-left: auto;
+        border-color: rgba(47, 125, 109, 0.38);
+        background: linear-gradient(180deg, #ffffff, #f3fbf8);
+      }
+
+      .message.codex {
+        border-color: rgba(49, 95, 159, 0.3);
+      }
+
+      .speaker {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .tag {
+        border-radius: 999px;
+        padding: 4px 8px;
+        background: var(--green-soft);
+        color: var(--green);
+      }
+
+      .codex .tag {
+        background: var(--blue-soft);
+        color: var(--blue);
+      }
+
+      .message p {
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.72;
+      }
+
+      .insight-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .card {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+        padding: 18px;
+        box-shadow: 0 10px 28px rgba(43, 38, 28, 0.06);
+      }
+
+      .card h4 {
+        margin: 0 0 10px;
+        font-size: 17px;
+      }
+
+      .card p,
+      .card li {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.65;
+      }
+
+      .card p,
+      .card ul {
+        margin: 0;
+      }
+
+      .card ul {
+        padding-left: 18px;
+      }
+
+      .choice-map {
+        display: grid;
+        gap: 12px;
+      }
+
+      .route {
+        display: grid;
+        grid-template-columns: 150px 1fr auto;
+        align-items: center;
+        gap: 14px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+        padding: 14px;
+      }
+
+      .route strong {
+        font-size: 15px;
+      }
+
+      .route p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.55;
+      }
+
+      .score {
+        width: 104px;
+        height: 10px;
+        border-radius: 999px;
+        background: #ece7db;
+        overflow: hidden;
+      }
+
+      .score i {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+      }
+
+      .score .high {
+        width: 92%;
+        background: var(--green);
+      }
+
+      .score .mid {
+        width: 66%;
+        background: var(--amber);
+      }
+
+      .score .low {
+        width: 44%;
+        background: var(--rose);
+      }
+
+      .decision {
+        border-left: 4px solid var(--green);
+        background: linear-gradient(90deg, var(--green-soft), var(--surface));
+      }
+
+      .build-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .module {
+        min-height: 180px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+        padding: 16px;
+        box-shadow: 0 10px 28px rgba(43, 38, 28, 0.06);
+      }
+
+      .module .mini {
+        width: 100%;
+        height: 64px;
+        margin-bottom: 14px;
+        border-radius: 7px;
+        background: linear-gradient(135deg, var(--blue-soft), var(--green-soft));
+        border: 1px solid rgba(32, 32, 29, 0.06);
+      }
+
+      .module:nth-child(2) .mini {
+        background: linear-gradient(135deg, var(--amber-soft), var(--green-soft));
+      }
+
+      .module:nth-child(3) .mini {
+        background: linear-gradient(135deg, var(--rose-soft), var(--blue-soft));
+      }
+
+      .module h4 {
+        margin: 0 0 8px;
+        font-size: 16px;
+      }
+
+      .module p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .code-strip {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: #252520;
+        color: #f4f0df;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 13px;
+      }
+
+      .code-strip pre {
+        margin: 0;
+        padding: 18px;
+        overflow-x: auto;
+      }
+
+      .next-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .next-item {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface-soft);
+        padding: 14px;
+      }
+
+      .next-item strong {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 14px;
+      }
+
+      .next-item p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.55;
+      }
+
+      .footer {
+        border-top: 1px solid var(--line);
+        padding: 28px clamp(22px, 5vw, 72px) 44px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      @media (max-width: 980px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+
+        .rail {
+          position: relative;
+          height: auto;
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .node-nav {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .hero {
+          min-height: auto;
+        }
+
+        .hero-visual,
+        .build-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .flow-chip:not(:last-child)::after {
+          display: none;
+        }
+
+        .section {
+          grid-template-columns: 1fr;
+        }
+
+        .section-label {
+          position: static;
+        }
+      }
+
+      @media (max-width: 660px) {
+        .node-nav,
+        .hero-visual,
+        .insight-grid,
+        .build-grid,
+        .next-list {
+          grid-template-columns: 1fr;
+        }
+
+        .route {
+          grid-template-columns: 1fr;
+        }
+
+        .score {
+          width: 100%;
+        }
+
+        .message.user {
+          margin-left: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="rail">
+        <div class="brand">
+          <div class="mark" aria-hidden="true"></div>
+          <h1>更夫 Gengfu</h1>
+          <p>一页讲清楚我们如何从 token 限额痛点，收敛到一个夜班 prompt 插件 MVP。</p>
+        </div>
+
+        <p class="nav-title">关键节点</p>
+        <nav class="node-nav" aria-label="Story navigation">
+          <a href="#pain" class="active"><span class="num">1</span><span>痛点浮现</span></a>
+          <a href="#definition"><span class="num">2</span><span>重新定义</span></a>
+          <a href="#options"><span class="num">3</span><span>方案取舍</span></a>
+          <a href="#mvp"><span class="num">4</span><span>MVP 决策</span></a>
+          <a href="#build"><span class="num">5</span><span>插件构建</span></a>
+          <a href="#next"><span class="num">6</span><span>下一步</span></a>
+        </nav>
+
+        <div class="meta-box">
+          <p>Source: PROJECT_LOG.md</p>
+          <p>Date: 2026-06-09</p>
+          <p>Format: visual product story</p>
+        </div>
+      </aside>
+
+      <main>
+        <section class="hero" id="top">
+          <div class="kicker"><span class="dot"></span>Product story from conversation to MVP</div>
+          <h2>从半夜恢复的 token，到一个 prompt 队列插件</h2>
+          <p class="lead">这个页面用对话流和产品决策图，复盘我们如何讨论问题、缩小边界、选择技术路线，并逐步构建更夫 Gengfu。</p>
+
+          <div class="hero-visual" aria-label="Product journey">
+            <div class="flow-chip">
+              <span>01 Pain</span>
+              <strong>Claude Pro 额度半夜恢复</strong>
+            </div>
+            <div class="flow-chip">
+              <span>02 Clarify</span>
+              <strong>只需要继续原对话</strong>
+            </div>
+            <div class="flow-chip">
+              <span>03 Decide</span>
+              <strong>选择 Claude Web 插件</strong>
+            </div>
+            <div class="flow-chip">
+              <span>04 Build</span>
+              <strong>生成本地 MV3 MVP</strong>
+            </div>
+          </div>
+        </section>
+
+        <div class="content">
+          <section class="section" id="pain">
+            <div class="section-label">
+              <span class="num">1</span>
+              <h3>痛点浮现</h3>
+              <p>问题从一个非常具体的使用场景开始：Claude Pro 的可用额度滚动恢复，但用户可能正在睡觉。</p>
+            </div>
+
+            <div class="thread">
+              <div class="message user">
+                <div class="speaker"><span>User</span><span class="tag">原始痛点</span></div>
+                <p>我用 Claude 进行问答、编程等等。Pro token 每 5 小时更新一次，有些更新时间是在半夜。对于比较明确的任务，我希望入睡后有新 token 时，Claude 可以继续任务。</p>
+              </div>
+
+              <div class="message codex">
+                <div class="speaker"><span>Codex</span><span class="tag">初始框架</span></div>
+                <p>这听起来像“受限 token 窗口下的异步续跑系统”：任务需要可切分、可恢复、有 checkpoint，并能在下一个窗口接上。</p>
+              </div>
+
+              <div class="insight-grid">
+                <div class="card">
+                  <h4>最初假设</h4>
+                  <p>也许需要一个完整 runner：任务卡、状态文件、定时器、恢复 prompt、验证流程。</p>
+                </div>
+                <div class="card">
+                  <h4>隐藏风险</h4>
+                  <p>如果直接做“大 agent”，很容易在第一版引入太多抽象，偏离用户真正想解决的夜间续跑问题。</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="definition">
+            <div class="section-label">
+              <span class="num">2</span>
+              <h3>重新定义</h3>
+              <p>关键澄清出现后，产品边界立刻变小，也变得更可实现。</p>
+            </div>
+
+            <div class="thread">
+              <div class="message user">
+                <div class="speaker"><span>User</span><span class="tag">关键澄清</span></div>
+                <p>我的任务是在原任务窗口继续发 prompt 即可。任务比较简单，不需要人为反复确认。另外希望是 prompt 队列，输出第一个 prompt 的任务后，继续第二个 prompt，如此类推。</p>
+              </div>
+
+              <div class="message codex">
+                <div class="speaker"><span>Codex</span><span class="tag">产品收敛</span></div>
+                <p>这不是后台 agent 系统，而是定时把 prompt 队列依次投递到已有 Claude 会话里。核心问题变成：如何稳定投递，以及如何判断可以发送下一条。</p>
+              </div>
+
+              <div class="card decision">
+                <h4>新的产品定义</h4>
+                <p>更夫 Gengfu 是一个“原对话 prompt 队列发送器”：到时间后，向当前 Claude Web 对话发送第 1 条 prompt，等待完成标记或超时，再发送第 2 条。</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="options">
+            <div class="section-label">
+              <span class="num">3</span>
+              <h3>方案取舍</h3>
+              <p>我们比较了几个路线：桌面自动化、CLI 自动化、浏览器自动化和浏览器插件。</p>
+            </div>
+
+            <div class="thread">
+              <div class="choice-map">
+                <div class="route">
+                  <strong>Keyboard Maestro</strong>
+                  <p>适合 macOS UI 自动化，可以操作 Claude Desktop 或浏览器窗口，但需要付费工具。</p>
+                  <span class="score"><i class="mid"></i></span>
+                </div>
+                <div class="route">
+                  <strong>Terminal / tmux</strong>
+                  <p>稳定、可记录日志，但前提是任务能迁移到 CLI agent。</p>
+                  <span class="score"><i class="mid"></i></span>
+                </div>
+                <div class="route">
+                  <strong>Playwright</strong>
+                  <p>可自动化 Claude Web，但登录态、页面变化和维护成本会更高。</p>
+                  <span class="score"><i class="low"></i></span>
+                </div>
+                <div class="route">
+                  <strong>Browser Extension</strong>
+                  <p>能在 Claude Web 内部读 DOM、保存状态、发送 prompt，适合作为小产品 MVP。</p>
+                  <span class="score"><i class="high"></i></span>
+                </div>
+              </div>
+
+              <div class="message user">
+                <div class="speaker"><span>User</span><span class="tag">方向选择</span></div>
+                <p>Keyboard Maestro 要付费使用。我想自己做一个小产品，例如 web 插件来实现。</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="mvp">
+            <div class="section-label">
+              <span class="num">4</span>
+              <h3>MVP 决策</h3>
+              <p>第一版不追求全自动智能判断，而是用简单规则把流程跑起来。</p>
+            </div>
+
+            <div class="thread">
+              <div class="insight-grid">
+                <div class="card">
+                  <h4>输入格式</h4>
+                  <p>多条 prompt 用单独一行 `---` 分隔。这个格式直观，也便于复制粘贴。</p>
+                </div>
+                <div class="card">
+                  <h4>完成标记</h4>
+                  <p>每条 prompt 要求 Claude 最后输出 `READY_FOR_NEXT_PROMPT`，插件看到后提前继续。</p>
+                </div>
+                <div class="card">
+                  <h4>超时兜底</h4>
+                  <p>如果页面没有出现完成标记，插件会在最大等待时间后发送下一条。</p>
+                </div>
+                <div class="card">
+                  <h4>运行状态</h4>
+                  <p>使用 `chrome.storage.local` 保存队列、索引、开始时间、运行状态和错误信息。</p>
+                </div>
+              </div>
+
+              <div class="code-strip" aria-label="Prompt marker example">
+                <pre>完成后请最后单独输出：
+STATUS: DONE
+READY_FOR_NEXT_PROMPT
+---
+如果上一轮已经输出 READY_FOR_NEXT_PROMPT，请继续下一步。</pre>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="build">
+            <div class="section-label">
+              <span class="num">5</span>
+              <h3>插件构建</h3>
+              <p>最终生成了一个可本地加载的 Chrome/Edge Manifest V3 插件。</p>
+            </div>
+
+            <div class="thread">
+              <div class="build-grid">
+                <div class="module">
+                  <div class="mini" aria-hidden="true"></div>
+                  <h4>manifest.json</h4>
+                  <p>声明插件权限、Claude Web 匹配范围、popup 页面和 content script。</p>
+                </div>
+                <div class="module">
+                  <div class="mini" aria-hidden="true"></div>
+                  <h4>popup.html / js / css</h4>
+                  <p>提供队列编辑、开始时间、等待时间、启动和停止控制。</p>
+                </div>
+                <div class="module">
+                  <div class="mini" aria-hidden="true"></div>
+                  <h4>content.js</h4>
+                  <p>在 Claude 页面中寻找输入框和发送按钮，写入 prompt，并管理等待逻辑。</p>
+                </div>
+              </div>
+
+              <div class="message codex">
+                <div class="speaker"><span>Codex</span><span class="tag">交付结果</span></div>
+                <p>MVP 已生成在本地插件目录，可通过 `chrome://extensions` 的 `Load unpacked` 加载。随后补充了 README、PROJECT_LOG、CHANGELOG，并调整为中英双语文档。</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="next">
+            <div class="section-label">
+              <span class="num">6</span>
+              <h3>下一步</h3>
+              <p>第一版验证工作流，后续可以围绕稳定性、可观察性和分享展示继续迭代。</p>
+            </div>
+
+            <div class="thread">
+              <div class="next-list">
+                <div class="next-item">
+                  <strong>运行日志</strong>
+                  <p>在 popup 中显示每次发送、等待、检测标记、出错停止的记录。</p>
+                </div>
+                <div class="next-item">
+                  <strong>队列导入导出</strong>
+                  <p>支持 JSON 或 Markdown，方便保存不同任务模板。</p>
+                </div>
+                <div class="next-item">
+                  <strong>阻塞状态</strong>
+                  <p>检测 `STATUS: BLOCKED` 后暂停队列，而不是继续发送下一条。</p>
+                </div>
+                <div class="next-item">
+                  <strong>多命名队列</strong>
+                  <p>为不同 Claude 对话或任务保存独立 prompt 队列。</p>
+                </div>
+              </div>
+
+              <div class="card decision">
+                <h4>当前版本的价值</h4>
+                <p>它不试图替代 agent，也不试图理解所有任务。它只做一件小事：把你提前设计好的 prompt，在正确的时间送进正确的原对话。</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <footer class="footer">
+          更夫 Gengfu project story. Generated from PROJECT_LOG.md. Bilingual project docs remain in README.md, PROJECT_LOG.md, and CHANGELOG.md.
+        </footer>
+      </main>
+    </div>
+
+    <script>
+      const links = Array.from(document.querySelectorAll(".node-nav a"));
+      const sections = links
+        .map((link) => document.querySelector(link.getAttribute("href")))
+        .filter(Boolean);
+
+      const observer = new IntersectionObserver((entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+        if (!visible) return;
+
+        links.forEach((link) => {
+          link.classList.toggle("active", link.getAttribute("href") === `#${visible.target.id}`);
+        });
+      }, {
+        rootMargin: "-20% 0px -65% 0px",
+        threshold: [0.1, 0.4, 0.7]
+      });
+
+      sections.forEach((section) => observer.observe(section));
+    </script>
+  </body>
+</html>

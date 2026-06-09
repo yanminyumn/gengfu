@@ -1,0 +1,193 @@
+:root {
+  color-scheme: light dark;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 380px;
+  background: #f7f7f4;
+  color: #242420;
+}
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+}
+
+header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+#status {
+  margin: 0;
+  color: #65645d;
+  font-size: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field span,
+.check {
+  color: #4e4d47;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+textarea,
+input {
+  width: 100%;
+  border: 1px solid #d6d4cc;
+  border-radius: 6px;
+  background: #fff;
+  color: #242420;
+  font: inherit;
+  outline: none;
+}
+
+textarea:focus,
+input:focus {
+  border-color: #8a7f63;
+  box-shadow: 0 0 0 3px rgba(138, 127, 99, 0.18);
+}
+
+textarea {
+  min-height: 210px;
+  padding: 10px;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+input {
+  height: 34px;
+  padding: 0 9px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 120px;
+  gap: 10px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.check input {
+  width: 16px;
+  height: 16px;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+button {
+  height: 34px;
+  border: 1px solid #c9c5b8;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #242420;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+button:hover {
+  background: #efeee8;
+}
+
+#start {
+  background: #242420;
+  border-color: #242420;
+  color: #fff;
+}
+
+#start:hover {
+  background: #3a3933;
+}
+
+.hint {
+  border-top: 1px solid #dedbd2;
+  padding-top: 10px;
+  color: #5e5c55;
+  font-size: 12px;
+}
+
+.hint strong,
+.hint p {
+  margin: 0;
+}
+
+.hint p {
+  margin-top: 4px;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #20201d;
+    color: #f2f0e8;
+  }
+
+  #status,
+  .field span,
+  .check,
+  .hint {
+    color: #c5c0b4;
+  }
+
+  textarea,
+  input,
+  button {
+    background: #2a2925;
+    border-color: #4b493f;
+    color: #f2f0e8;
+  }
+
+  button:hover {
+    background: #34332e;
+  }
+
+  #start {
+    background: #e8e1c9;
+    border-color: #e8e1c9;
+    color: #20201d;
+  }
+
+  #start:hover {
+    background: #f3ecd5;
+  }
+
+  .hint {
+    border-top-color: #3e3c35;
+  }
+}

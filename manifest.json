@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "更夫 Gengfu",
+  "version": "0.1.1",
+  "description": "A night-shift prompt queue for Claude Web.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://claude.ai/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "更夫 Gengfu"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://claude.ai/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>更夫 Gengfu</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <h1>更夫 Gengfu</h1>
+        <p id="status">Loading...</p>
+      </header>
+
+      <label class="field">
+        <span>Prompt queue</span>
+        <textarea id="prompts" spellcheck="false" placeholder="Separate prompts with a line containing only ---"></textarea>
+      </label>
+
+      <div class="grid">
+        <label class="field">
+          <span>Start at</span>
+          <input id="startAt" type="datetime-local">
+        </label>
+
+        <label class="field">
+          <span>Max wait / prompt</span>
+          <input id="delayMinutes" type="number" min="1" step="1" value="30">
+        </label>
+      </div>
+
+      <label class="check">
+        <input id="waitForMarker" type="checkbox" checked>
+        <span>Advance early when READY_FOR_NEXT_PROMPT appears</span>
+      </label>
+
+      <div class="actions">
+        <button id="save" type="button">Save</button>
+        <button id="start" type="button">Start</button>
+        <button id="stop" type="button">Stop</button>
+      </div>
+
+      <section class="hint">
+        <strong>Tip</strong>
+        <p>Add this to each prompt: finish with <code>READY_FOR_NEXT_PROMPT</code>.</p>
+      </section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
